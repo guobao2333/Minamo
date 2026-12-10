@@ -54,6 +54,7 @@
     <string name="parse_timeout">Parse timed out</string>
     <string name="cancel">Cancel</string>
     <string name="profile_invalid">Profile parameters are invalid; fix the red fields first</string>
+    <string name="profile_editing_unavailable">Profile management is temporarily unavailable</string>
     <string name="run_blocked_no_profile">No profile matches this kernel; import or adjust it in Parameters</string>
     <string name="run_blocked_shizuku">Shizuku is not ready; tap the status card to start or authorize</string>
     <string name="export_share">Share offsets</string>

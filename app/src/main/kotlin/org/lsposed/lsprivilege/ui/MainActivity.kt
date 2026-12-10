@@ -180,6 +180,7 @@ private fun LSPrivilegeRoute(
         actions = object : LSPrivilegeActions {
             override fun onRun() = viewModel.onRun()
             override fun onProfileInvalid() = viewModel.onProfileInvalid()
+            override fun onProfileEntryBlocked() = viewModel.onProfileEntryBlocked()
             override fun onStatusClick() = viewModel.onStatusClick()
             override fun onCloseExecutionSheet() = viewModel.onCloseExecutionSheet()
             override fun onCopyLogs() = viewModel.copyLogs()

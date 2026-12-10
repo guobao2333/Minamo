@@ -54,6 +54,7 @@
     <string name="parse_timeout">انتهت مهلة التحليل</string>
     <string name="cancel">إلغاء</string>
     <string name="profile_invalid">بارامترات البروفايل غير صالحة. أصلح الحقول المحددة باللون الأحمر أولًا</string>
+    <string name="profile_editing_unavailable">إدارة ملفات تعريف النواة غير متاحة مؤقتًا</string>
     <string name="run_blocked_no_profile">لا يوجد بروفايل متوافق مع هذه الكيرنل. استورد بروفايلًا أو اضبط البارامترات يدويًا</string>
     <string name="run_blocked_shizuku">Shizuku غير جاهز. اضغط على بطاقة الحالة لتشغيله أو منحه الإذن</string>
     <string name="export_share">مشاركة الأوفستات</string>

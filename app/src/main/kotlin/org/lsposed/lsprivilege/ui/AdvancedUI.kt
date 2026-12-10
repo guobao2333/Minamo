@@ -189,8 +189,15 @@ internal fun AdvancedScreen(
                 Card {
                     ArrowPreference(
                         title = stringResource(R.string.parameters),
-                        summary = stringResource(R.string.parameters_summary),
+                        summary = stringResource(
+                            if (ProfileEditingSupported) {
+                                R.string.parameters_summary
+                            } else {
+                                R.string.profile_editing_unavailable
+                            },
+                        ),
                         onClick = actions::onOpenParameters,
+                        enabled = ProfileEditingSupported,
                     )
                 }
             }

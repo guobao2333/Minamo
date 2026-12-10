@@ -183,9 +183,12 @@ enum class DialogType { NONE, LIST, INPUT, CONFIRM, NOTICE }
 
 data class LSPrivilegeLogLine(val text: String, val color: Int)
 
+internal const val ProfileEditingSupported = false
+
 interface LSPrivilegeActions {
     fun onRun()
     fun onProfileInvalid()
+    fun onProfileEntryBlocked()
     fun onStatusClick()
     fun onCloseExecutionSheet()
     fun onCopyLogs()
@@ -268,7 +271,7 @@ internal fun navigationPath(state: LSPrivilegeUiState): List<LSPrivilegeScreen> 
         path += LSPrivilegeScreen.About
         return path
     }
-    if (!state.parametersVisible) return path
+    if (!ProfileEditingSupported || !state.parametersVisible) return path
     path += LSPrivilegeScreen.Parameters
     if (state.loadConfigVisible) {
         path += LSPrivilegeScreen.LoadConfig
@@ -834,7 +837,11 @@ private fun ControlPanel(
             profileValid = state.profileInvalidPaths.isEmpty(),
             shizukuEnabled = state.shizukuEnabled,
             shizukuStatus = state.shizukuStatus,
-            onParametersClick = actions::onOpenParameters,
+            onParametersClick = if (ProfileEditingSupported) {
+                actions::onOpenParameters
+            } else {
+                actions::onProfileEntryBlocked
+            },
             onShizukuClick = actions::onStatusClick,
             modifier = Modifier.fillMaxWidth(),
         )

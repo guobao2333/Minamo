@@ -54,6 +54,7 @@
     <string name="parse_timeout">解析超时</string>
     <string name="cancel">取消</string>
     <string name="profile_invalid">配置参数不合法，请先修正红色标记的项</string>
+    <string name="profile_editing_unavailable">内核配置管理暂不可用</string>
     <string name="run_blocked_no_profile">未找到匹配本机内核的配置，请前往配置参数导入或调整</string>
     <string name="run_blocked_shizuku">Shizuku 未就绪，请点击状态卡启动或授权</string>
     <string name="export_share">分享偏移</string>

@@ -870,13 +870,18 @@ class LSPrivilegeViewModel(
     fun onProfileInvalid() {
         val state = state.value
         val messageRes = when {
-            !state.executionHasProfile -> R.string.run_blocked_no_profile
+            !state.kernelSupported || !state.executionHasProfile ->
+                R.string.profile_editing_unavailable
             state.shizukuEnabled && state.shizukuStatus != ShizukuStatus.READY ->
                 R.string.run_blocked_shizuku
 
             else -> R.string.profile_invalid
         }
         send(LSPrivilegeEffect.Toast(messageRes))
+    }
+
+    fun onProfileEntryBlocked() {
+        send(LSPrivilegeEffect.Toast(R.string.profile_editing_unavailable))
     }
 
     fun onStatusClick() {
