@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="app_name">LSPrivilege</string>
+    <string name="app_name">Minamo</string>
     <string name="action_run">Run</string>
     <string name="action_running">Running…</string>
     <string name="advanced_settings">Advanced options</string>
@@ -55,7 +55,7 @@
     <string name="cancel">Cancel</string>
     <string name="profile_invalid">Profile parameters are invalid; fix the red fields first</string>
     <string name="profile_editing_unavailable">Profile management is temporarily unavailable</string>
-    <string name="run_blocked_no_profile">No profile matches this kernel; import or adjust it in Parameters</string>
+    <string name="run_blocked_no_profile">No matching profile is available; profile management is disabled in this build.</string>
     <string name="run_blocked_shizuku">Shizuku is not ready; tap the status card to start or authorize</string>
     <string name="export_share">Share offsets</string>
     <string name="export_failed">Export failed</string>
@@ -74,9 +74,9 @@
     <string name="kernel_profile_invalid">Profile needs correction</string>
     <string name="kernel_profile_ready">Profile ready</string>
     <string name="kernel_profile_ready_shizuku">Shizuku ready</string>
-    <string name="kernel_unsupported_summary">No matching kernel profile</string>
-    <string name="kernel_profile_required_summary">Load a profile to continue</string>
-    <string name="kernel_profile_invalid_summary">Correct the marked fields</string>
+    <string name="kernel_unsupported_summary">This kernel is outside the supported 4.14 range or has no matching profile</string>
+    <string name="kernel_profile_required_summary">A matching profile is required, but profile management is disabled in this build.</string>
+    <string name="kernel_profile_invalid_summary">This profile cannot be repaired here because profile management is disabled.</string>
     <string name="cpu_pair_custom">Custom (%1$s)</string>
     <string name="cpu_pair_label">CPU cores</string>
     <string name="safe_mode_label">Safe mode</string>

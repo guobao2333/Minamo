@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="app_name">LSPrivilege</string>
+    <string name="app_name">Minamo</string>
     <string name="action_run">تشغيل</string>
     <string name="action_running">جارٍ التشغيل…</string>
     <string name="advanced_settings">الإعدادات المتقدمة</string>
@@ -55,7 +55,7 @@
     <string name="cancel">إلغاء</string>
     <string name="profile_invalid">بارامترات البروفايل غير صالحة. أصلح الحقول المحددة باللون الأحمر أولًا</string>
     <string name="profile_editing_unavailable">إدارة ملفات تعريف النواة غير متاحة مؤقتًا</string>
-    <string name="run_blocked_no_profile">لا يوجد بروفايل متوافق مع هذه الكيرنل. استورد بروفايلًا أو اضبط البارامترات يدويًا</string>
+    <string name="run_blocked_no_profile">لا يتوفر ملف تعريف مطابق؛ إدارة ملفات التعريف معطلة في هذا الإصدار.</string>
     <string name="run_blocked_shizuku">Shizuku غير جاهز. اضغط على بطاقة الحالة لتشغيله أو منحه الإذن</string>
     <string name="export_share">مشاركة الأوفستات</string>
     <string name="export_failed">تعذّر التصدير</string>
@@ -74,9 +74,9 @@
     <string name="kernel_profile_invalid">يحتاج البروفايل إلى إصلاح</string>
     <string name="kernel_profile_ready">البروفايل جاهز</string>
     <string name="kernel_profile_ready_shizuku">Shizuku جاهز</string>
-    <string name="kernel_unsupported_summary">لا يوجد بروفايل متوافق مع هذه الكيرنل</string>
-    <string name="kernel_profile_required_summary">حمّل بروفايلًا للمتابعة</string>
-    <string name="kernel_profile_invalid_summary">أصلح الحقول المحددة</string>
+    <string name="kernel_unsupported_summary">هذه النواة خارج نطاق 4.14 المدعوم أو لا تملك ملفًا مطابقًا</string>
+    <string name="kernel_profile_required_summary">يلزم ملف تعريف مطابق، لكن إدارة ملفات التعريف معطلة في هذا الإصدار.</string>
+    <string name="kernel_profile_invalid_summary">لا يمكن إصلاح ملف التعريف هنا لأن إدارة ملفات التعريف معطلة.</string>
     <string name="cpu_pair_custom">مخصص (%1$s)</string>
     <string name="cpu_pair_label">أنوية المعالج</string>
     <string name="safe_mode_label">الوضع الآمن</string>

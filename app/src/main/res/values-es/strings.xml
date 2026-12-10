@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="app_name">LSPrivilege</string>
+    <string name="app_name">Minamo</string>
     <string name="action_run">Ejecutar</string>
     <string name="action_running">Ejecutando…</string>
     <string name="advanced_settings">Opciones avanzadas</string>
@@ -55,7 +55,7 @@
     <string name="cancel">Cancelar</string>
     <string name="profile_invalid">Los parámetros del perfil no son válidos; corrige primero los campos en rojo</string>
     <string name="profile_editing_unavailable">La gestión de perfiles del kernel no está disponible temporalmente</string>
-    <string name="run_blocked_no_profile">Ningún perfil coincide con este kernel; impórtalo o ajústalo en Configuración de parámetros</string>
+    <string name="run_blocked_no_profile">No hay un perfil coincidente; la gestión de perfiles está desactivada en esta versión.</string>
     <string name="run_blocked_shizuku">Shizuku no está listo; toca la tarjeta de estado para iniciarlo o autorizarlo</string>
     <string name="export_share">Compartir offsets</string>
     <string name="export_failed">Error al exportar</string>
@@ -74,9 +74,9 @@
     <string name="kernel_profile_invalid">El perfil necesita correcciones</string>
     <string name="kernel_profile_ready">Perfil listo</string>
     <string name="kernel_profile_ready_shizuku">Shizuku listo</string>
-    <string name="kernel_unsupported_summary">No hay ningún perfil de kernel compatible</string>
-    <string name="kernel_profile_required_summary">Carga un perfil para continuar</string>
-    <string name="kernel_profile_invalid_summary">Corrige los campos marcados</string>
+    <string name="kernel_unsupported_summary">Este kernel está fuera del rango 4.14 admitido o no tiene un perfil coincidente</string>
+    <string name="kernel_profile_required_summary">Se necesita un perfil coincidente, pero la gestión de perfiles está desactivada en esta versión.</string>
+    <string name="kernel_profile_invalid_summary">Este perfil no se puede reparar aquí porque la gestión de perfiles está desactivada.</string>
     <string name="cpu_pair_custom">Personalizado (%1$s)</string>
     <string name="cpu_pair_label">Núcleos de CPU</string>
     <string name="safe_mode_label">Modo seguro</string>

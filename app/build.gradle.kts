@@ -13,7 +13,7 @@ plugins {
 // Keep this module's output under the repository-root build/ directory.
 layout.buildDirectory.set(rootProject.layout.buildDirectory.dir("app"))
 
-val appName = "LSPrivilege"
+val appName = "Minamo"
 val appVersionName = "1.2"
 
 val gitVersionCode = runCatching {
@@ -34,7 +34,7 @@ val generateBuildInfo = tasks.register("generateBuildInfo") {
     // Always rewrite so the debug UI shows the timestamp of the installed build.
     outputs.upToDateWhen { false }
     doLast {
-        val directory = outputDirectory.get().asFile.resolve("org/lsposed/lsprivilege")
+        val directory = outputDirectory.get().asFile.resolve("io/github/guobao2333/minamo")
         directory.mkdirs()
         // CPP-BUILD-02: this task is the only writer of the directory, so any
         // other file is a stale duplicate that must not reach the Kotlin build.
@@ -44,7 +44,7 @@ val generateBuildInfo = tasks.register("generateBuildInfo") {
             .format(Date(timeMillis))
         directory.resolve("BuildInfo.kt").writeText(
             buildString {
-                appendLine("package org.lsposed.lsprivilege")
+                appendLine("package io.github.guobao2333.minamo")
                 appendLine()
                 appendLine("/** Generated per build; shown only by debug builds. */")
                 appendLine("object BuildInfo {")
@@ -57,14 +57,14 @@ val generateBuildInfo = tasks.register("generateBuildInfo") {
 }
 
 android {
-    namespace = "org.lsposed.lsprivilege"
+    namespace = "io.github.guobao2333.minamo"
     compileSdk {
         version = release(37) {
             minorApiLevel = 2
         }
     }
     defaultConfig {
-        applicationId = "org.lsposed.lsprivilege"
+        applicationId = "io.github.guobao2333.minamo"
         minSdk = 24
         targetSdk = 37
         versionCode = gitVersionCode
