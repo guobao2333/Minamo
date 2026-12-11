@@ -1,8 +1,10 @@
 # AGENTS.md
 
-LSPrivilege：Android 内核提权工具。通过 PI-futex 竞争覆盖 waiter，依次完成
+Minamo：Android 内核提权工具。通过 PI-futex 竞争覆盖 waiter，依次完成
 W1（SELinux）、W2（凭据/uid 0）、W3（seccomp），最后 handoff 给 root child 做
 KernelSU 模块加载。内核按精确 `uname -r` 匹配 HOCON profile，未匹配即拒绝运行。
+
+Minamo 是 LSPrivilege 的分支。
 
 ## 三层架构
 

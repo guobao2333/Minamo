@@ -27,6 +27,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "LSPrivilege"
+rootProject.name = "Minamo"
 include(":app")
 include(":profile-core")

@@ -1,11 +1,6 @@
 name: Build
 
 on:
-  push:
-    paths-ignore:
-      - "**.md"
-    branches:
-      - main
   pull_request:
     branches:
       - main
@@ -58,9 +53,9 @@ jobs:
       - name: Test Android compatibility
         run: |
           ./gradlew :app:testDebugUnitTest --no-daemon \
-            --tests org.lsposed.lsprivilege.data.Android7StorageCompatTest \
-            --tests org.lsposed.lsprivilege.data.SocNameResolverTest \
-            --tests org.lsposed.lsprivilege.data.ProcessCompatTest
+            --tests io.github.guobao2333.minamo.data.Android7StorageCompatTest \
+            --tests io.github.guobao2333.minamo.data.SocNameResolverTest \
+            --tests io.github.guobao2333.minamo.data.ProcessCompatTest
 
       - name: Run Android API compatibility lint
         run: ./gradlew :app:lintRelease --no-daemon --stacktrace
@@ -139,7 +134,7 @@ jobs:
           "${{ runner.temp }}/ondk/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-strip" --strip-all build/native/lsprivilege || true
 
       - name: Rename Release APK
-        run: mv build/app/outputs/apk/release/*.apk LSPrivilege-release.apk
+        run: mv build/app/outputs/apk/release/*.apk app-release.apk
 
       - name: Prepare extractor binaries
         run: |
@@ -166,8 +161,8 @@ jobs:
       - name: Upload Release APK
         uses: actions/upload-artifact@v7
         with:
-          name: LSPrivilege-release
-          path: LSPrivilege-release.apk
+          name: app-release
+          path: app-release.apk
           archive: false
 
       - name: Upload kernel profiles
@@ -198,77 +193,77 @@ jobs:
           path: tools/extract_rs/lsprivilege-extract-android-arm64
           archive: false
 
-  build-extractor-macos:
-    name: Build Extractor (macOS)
-    runs-on: macos-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
+  # build-extractor-macos:
+    # name: Build Extractor (macOS)
+    # runs-on: macos-latest
+    # steps:
+      # - name: Checkout
+        # uses: actions/checkout@v7
 
-      - name: Set up Rust
-        uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: aarch64-apple-darwin,x86_64-apple-darwin
+      # - name: Set up Rust
+        # uses: dtolnay/rust-toolchain@stable
+        # with:
+          # targets: aarch64-apple-darwin,x86_64-apple-darwin
 
-      - name: Cache Cargo
-        uses: actions/cache@v6
-        with:
-          path: |
-            ~/.cargo/registry
-            ~/.cargo/git
-            build/extract
-          key: cargo-${{ runner.os }}-${{ hashFiles('tools/extract_rs/Cargo.lock') }}
+      # - name: Cache Cargo
+        # uses: actions/cache@v6
+        # with:
+          # path: |
+            # ~/.cargo/registry
+            # ~/.cargo/git
+            # build/extract
+          # key: cargo-${{ runner.os }}-${{ hashFiles('tools/extract_rs/Cargo.lock') }}
 
-      - name: Build macOS universal binary
-        working-directory: tools/extract_rs
-        run: |
-          cargo build --release --features http --target aarch64-apple-darwin
-          cargo build --release --features http --target x86_64-apple-darwin
-          mkdir -p bin
-          lipo -create -output bin/lsprivilege-extract-macos-universal \
-            ../../build/extract/aarch64-apple-darwin/release/lsprivilege-extract \
-            ../../build/extract/x86_64-apple-darwin/release/lsprivilege-extract
+      # - name: Build macOS universal binary
+        # working-directory: tools/extract_rs
+        # run: |
+          # cargo build --release --features http --target aarch64-apple-darwin
+          # cargo build --release --features http --target x86_64-apple-darwin
+          # mkdir -p bin
+          # lipo -create -output bin/lsprivilege-extract-macos-universal \
+            # ../../build/extract/aarch64-apple-darwin/release/lsprivilege-extract \
+            # ../../build/extract/x86_64-apple-darwin/release/lsprivilege-extract
 
-      - name: Upload Extractor macOS
-        uses: actions/upload-artifact@v7
-        with:
-          name: lsprivilege-extract-macos-universal
-          path: tools/extract_rs/bin/lsprivilege-extract-macos-universal
-          archive: false
+      # - name: Upload Extractor macOS
+        # uses: actions/upload-artifact@v7
+        # with:
+          # name: lsprivilege-extract-macos-universal
+          # path: tools/extract_rs/bin/lsprivilege-extract-macos-universal
+          # archive: false
 
-  build-extractor-windows:
-    name: Build Extractor (Windows)
-    runs-on: windows-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
+  # build-extractor-windows:
+    # name: Build Extractor (Windows)
+    # runs-on: windows-latest
+    # steps:
+      # - name: Checkout
+        # uses: actions/checkout@v7
 
-      - name: Set up Rust
-        uses: dtolnay/rust-toolchain@stable
+      # - name: Set up Rust
+        # uses: dtolnay/rust-toolchain@stable
 
-      - name: Cache Cargo
-        uses: actions/cache@v6
-        with:
-          path: |
-            ~/.cargo/registry
-            ~/.cargo/git
-            build/extract
-          key: cargo-${{ runner.os }}-${{ hashFiles('tools/extract_rs/Cargo.lock') }}
+      # - name: Cache Cargo
+        # uses: actions/cache@v6
+        # with:
+          # path: |
+            # ~/.cargo/registry
+            # ~/.cargo/git
+            # build/extract
+          # key: cargo-${{ runner.os }}-${{ hashFiles('tools/extract_rs/Cargo.lock') }}
 
-      - name: Build Windows binary
-        shell: bash
-        working-directory: tools/extract_rs
-        run: |
-          cargo build --release --features http
-          mkdir -p bin
-          cp ../../build/extract/release/lsprivilege-extract.exe bin/lsprivilege-extract-windows-x86_64.exe
+      # - name: Build Windows binary
+        # shell: bash
+        # working-directory: tools/extract_rs
+        # run: |
+          # cargo build --release --features http
+          # mkdir -p bin
+          # cp ../../build/extract/release/lsprivilege-extract.exe bin/lsprivilege-extract-windows-x86_64.exe
 
-      - name: Upload Extractor Windows
-        uses: actions/upload-artifact@v7
-        with:
-          name: lsprivilege-extract-windows-x86_64
-          path: tools/extract_rs/bin/lsprivilege-extract-windows-x86_64.exe
-          archive: false
+      # - name: Upload Extractor Windows
+        # uses: actions/upload-artifact@v7
+        # with:
+          # name: lsprivilege-extract-windows-x86_64
+          # path: tools/extract_rs/bin/lsprivilege-extract-windows-x86_64.exe
+          # archive: false
 
   prerelease:
     name: Pre-release
