@@ -24,7 +24,7 @@ yaxpeax-arch = "0.3"
 [dependencies.payload-extract]
 package = "payload-extract"
 git = "https://github.com/YuKongA/payload_extract_rs"
-rev = "5534f07298d9f366d6a71daf52cb09141ed96a8a"
+rev = "0bfa6757a3617f1cee189485bd6b6d58cde66a4f"
 default-features = false
 
 [features]
