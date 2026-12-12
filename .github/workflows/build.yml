@@ -267,7 +267,8 @@ jobs:
 
   prerelease:
     name: Pre-release
-    needs: [build-apk, build-extractor-macos, build-extractor-windows]
+    # needs: [build-apk, build-extractor-macos, build-extractor-windows]
+    needs: build-apk
     runs-on: ubuntu-latest
     if: ${{ success() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.ref_type != 'tag' }}
     permissions:
